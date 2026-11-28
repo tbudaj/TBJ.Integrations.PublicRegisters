@@ -1,0 +1,70 @@
+{
+ "firma": [
+  {
+   "id": "00000000-0000-4000-8000-000000000001",
+   "nazwa": "PRZYKLAD TESTOWY",
+   "adresDzialalnosci": {
+    "ulica": "TESTOWA",
+    "budynek": "1",
+    "miasto": "Testowo",
+    "wojewodztwo": "TESTOWE",
+    "powiat": "testowski",
+    "gmina": "Testowo",
+    "kraj": "PL",
+    "kod": "00-001",
+    "terc": "0000000",
+    "simc": "0000000",
+    "ulic": "00000"
+   },
+   "adresKorespondencyjny": {
+    "ulica": "TESTOWA",
+    "budynek": "1",
+    "miasto": "Testowo",
+    "wojewodztwo": "TESTOWE",
+    "powiat": "testowski",
+    "gmina": "Testowo",
+    "kraj": "PL",
+    "kod": "00-001",
+    "adresat": "PRZYKLAD TESTOWY",
+    "terc": "0000000",
+    "simc": "0000000",
+    "ulic": "00000"
+   },
+   "wlasciciel": {
+    "imie": "Przyklad",
+    "nazwisko": "Testowy",
+    "nip": "6165172864",
+    "regon": "707429262"
+   },
+   "obywatelstwa": [
+    {
+     "symbol": "PL",
+     "kraj": "Polska"
+    }
+   ],
+   "rokPkd": "2025",
+   "pkd": [
+    {
+     "kod": "8699B",
+     "nazwa": "Działalność dietetyczna"
+    }
+   ],
+   "pkdGlowny": {
+    "kod": "8699B",
+    "nazwa": "Działalność dietetyczna"
+   },
+   "dataRozpoczecia": "2026-11-28",
+   "status": "AKTYWNY",
+   "numerStatusu": 1,
+   "email": "test@example.com",
+   "link": "https://dane.biznes.gov.pl/api/ceidg/v3/firma/00000000-0000-4000-8000-000000000001"
+  }
+ ],
+ "properties": {
+  "dc:title": "firma",
+  "dc:description": "Zwraca szczegółowe dane firmy",
+  "dc:language": "pl-PL",
+  "schema:provider": "Ministerstwo Rozwoju i Technologii",
+  "schema:datePublished": "2026-11-28 01:24:13"
+ }
+}

@@ -1,0 +1,3 @@
+GET https://api-krs.ms.gov.pl/api/krs/OdpisAktualny/0000726204?rejestr=P&format=json
+Accept: application/json
+

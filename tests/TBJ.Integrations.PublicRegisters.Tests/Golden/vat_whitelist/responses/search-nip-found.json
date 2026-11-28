@@ -1,0 +1,41 @@
+{
+ "result": {
+  "subject": {
+   "name": "RELAX-MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+   "nip": "6423209905",
+   "statusVat": "Czynny",
+   "regon": "380079642",
+   "pesel": null,
+   "krs": "0000726204",
+   "residenceAddress": "PIASTA 21, 44-200 RYBNIK",
+   "workingAddress": null,
+   "representatives": [],
+   "authorizedClerks": [],
+   "partners": [],
+   "registrationLegalDate": "2018-05-02",
+   "registrationDenialDate": null,
+   "registrationDenialBasis": null,
+   "restorationDate": null,
+   "restorationBasis": null,
+   "removalDate": null,
+   "exemptionSmeDate": null,
+   "removalBasis": null,
+   "accountNumbers": [
+    "30331111951060496985520385",
+    "18389368969670550866700649",
+    "72067904994625709012861022",
+    "13457521568379690187271588",
+    "81210881778698977162323918",
+    "63725493394109673849946583",
+    "29894513638242884818438788",
+    "12507344125249549938787608",
+    "94257213007072450624427963",
+    "71950751823042933765796481",
+    "06628458533900399613292192"
+   ],
+   "hasVirtualAccounts": false
+  },
+  "requestDateTime": "28-11-2026 01:22:09",
+  "requestId": "cUMAa-99ci879"
+ }
+}

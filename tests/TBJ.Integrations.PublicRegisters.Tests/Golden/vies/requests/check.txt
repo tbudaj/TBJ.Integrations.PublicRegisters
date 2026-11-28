@@ -1,0 +1,5 @@
+POST https://ec.europa.eu/taxation_customs/vies/rest-api/check-vat-number
+Accept: application/json
+Content-Type: application/json; charset=utf-8
+
+{"countryCode":"PL","vatNumber":"6423209905"}

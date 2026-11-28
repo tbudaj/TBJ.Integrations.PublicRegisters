@@ -1,0 +1,20 @@
+<s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope" xmlns:a="http://www.w3.org/2005/08/addressing"><s:Header><a:Action s:mustUnderstand="1">http://CIS/BIR/PUBL/2014/07/IUslugaBIRzewnPubl/DaneSzukajPodmiotyResponse</a:Action></s:Header><s:Body><DaneSzukajPodmiotyResponse xmlns="http://CIS/BIR/PUBL/2014/07"><DaneSzukajPodmiotyResult>&lt;root&gt;&#xD;
+  &lt;dane&gt;&#xD;
+    &lt;Regon&gt;141805869&lt;/Regon&gt;&#xD;
+    &lt;Nip&gt;5661874431&lt;/Nip&gt;&#xD;
+    &lt;StatusNip /&gt;&#xD;
+    &lt;Nazwa&gt;PRZYKLAD XXXXXXXX OŚRODEK SZKOLENIA  KANDYDATÓW NA  KIEROWCÓW I KIEROWCÓW     OSKKiK HESTIA&lt;/Nazwa&gt;&#xD;
+    &lt;Wojewodztwo&gt;TESTOWE&lt;/Wojewodztwo&gt;&#xD;
+    &lt;Powiat&gt;testowski&lt;/Powiat&gt;&#xD;
+    &lt;Gmina&gt;Testowo&lt;/Gmina&gt;&#xD;
+    &lt;Miejscowosc&gt;Testowo&lt;/Miejscowosc&gt;&#xD;
+    &lt;KodPocztowy&gt;00-004&lt;/KodPocztowy&gt;&#xD;
+    &lt;Ulica&gt;ul. Test-Krucza&lt;/Ulica&gt;&#xD;
+    &lt;NrNieruchomosci&gt;1&lt;/NrNieruchomosci&gt;&#xD;
+    &lt;NrLokalu /&gt;&#xD;
+    &lt;Typ&gt;F&lt;/Typ&gt;&#xD;
+    &lt;SilosID&gt;1&lt;/SilosID&gt;&#xD;
+    &lt;DataZakonczeniaDzialalnosci /&gt;&#xD;
+    &lt;MiejscowoscPoczty&gt;Testowo&lt;/MiejscowoscPoczty&gt;&#xD;
+  &lt;/dane&gt;&#xD;
+&lt;/root&gt;</DaneSzukajPodmiotyResult></DaneSzukajPodmiotyResponse></s:Body></s:Envelope>

@@ -1,0 +1,57 @@
+{
+ "firmy": [
+  {
+   "id": "00000000-0000-4000-8000-000000000003",
+   "nazwa": "IMYNOWY NAZWISKOWY",
+   "adresDzialalnosci": {},
+   "wlasciciel": {
+    "imie": "Imynowy",
+    "nazwisko": "Nazwiskowy",
+    "nip": "8963224720",
+    "regon": ""
+   },
+   "dataRozpoczecia": "2026-11-27",
+   "status": "ZAWIESZONY",
+   "link": "https://dane.biznes.gov.pl/api/ceidg/v3/firma/00000000-0000-4000-8000-000000000003"
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000004",
+   "nazwa": "OSOBOWA PRZYKLOWANA",
+   "adresDzialalnosci": {
+    "budynek": "2",
+    "miasto": "Testowo",
+    "wojewodztwo": "TESTOWE",
+    "powiat": "testowski",
+    "gmina": "Testowo",
+    "kraj": "PL",
+    "kod": "00-002",
+    "terc": "0000000",
+    "simc": "0000000"
+   },
+   "wlasciciel": {
+    "imie": "Osobowa",
+    "nazwisko": "Przyklowana",
+    "nip": "0517878147",
+    "regon": "085914490"
+   },
+   "dataRozpoczecia": "2026-11-26",
+   "status": "ZAWIESZONY",
+   "link": "https://dane.biznes.gov.pl/api/ceidg/v3/firma/00000000-0000-4000-8000-000000000004"
+  }
+ ],
+ "count": 841032,
+ "links": {
+  "next": "https://dane.biznes.gov.pl/api/ceidg/v3/firmy?status=ZAWIESZONY&limit=2&page=1",
+  "prev": "https://dane.biznes.gov.pl/api/ceidg/v3/firmy?status=ZAWIESZONY&limit=2&page=0",
+  "self": "https://dane.biznes.gov.pl/api/ceidg/v3/firmy?status=ZAWIESZONY&limit=2&page=0",
+  "first": "https://dane.biznes.gov.pl/api/ceidg/v3/firmy?status=ZAWIESZONY&limit=2&page=0",
+  "last": "https://dane.biznes.gov.pl/api/ceidg/v3/firmy?status=ZAWIESZONY&limit=2&page=420515"
+ },
+ "properties": {
+  "dc:title": "firmy",
+  "dc:description": "Zwraca listę firm",
+  "dc:language": "pl-PL",
+  "schema:provider": "Ministerstwo Rozwoju i Technologii",
+  "schema:datePublished": "2026-11-28 01:23:18"
+ }
+}

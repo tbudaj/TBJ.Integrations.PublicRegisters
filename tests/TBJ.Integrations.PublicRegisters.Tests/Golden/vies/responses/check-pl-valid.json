@@ -1,0 +1,19 @@
+{
+  "countryCode" : "PL",
+  "vatNumber" : "6423209905",
+  "requestDate" : "2026-11-28T00:20:28.521Z",
+  "valid" : true,
+  "requestIdentifier" : "",
+  "name" : "RELAX-MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+  "address" : "PIASTA 21\n44-200 RYBNIK",
+  "traderName" : "---",
+  "traderStreet" : "---",
+  "traderPostalCode" : "---",
+  "traderCity" : "---",
+  "traderCompanyType" : "---",
+  "traderNameMatch" : "NOT_PROCESSED",
+  "traderStreetMatch" : "NOT_PROCESSED",
+  "traderPostalCodeMatch" : "NOT_PROCESSED",
+  "traderCityMatch" : "NOT_PROCESSED",
+  "traderCompanyTypeMatch" : "NOT_PROCESSED"
+}

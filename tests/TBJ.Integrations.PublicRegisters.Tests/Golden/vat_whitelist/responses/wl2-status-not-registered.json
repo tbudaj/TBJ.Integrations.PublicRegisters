@@ -1,0 +1,13 @@
+{
+ "result": {
+  "subject": {
+   "nip": "5261040828",
+   "status": "Podmiot o podanym identyfikatorze podatkowym NIP nie figuruje w rejestrze VAT",
+   "statusCode": "B",
+   "statusVat": null,
+   "requestedDate": "28-11-2026",
+   "responseDateTime": "28-11-2026 01:23:10",
+   "requestId": "VgNNT-99ci89m"
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "result": {
+  "entries": [
+   {
+    "identifier": "6423209905",
+    "subjects": []
+   },
+   {
+    "identifier": "5261040828",
+    "subjects": []
+   },
+   {
+    "identifier": "7792348587",
+    "error": {
+     "message": "Nieprawidłowy NIP.",
+     "code": "WL-115"
+    }
+   }
+  ],
+  "requestDateTime": "28-11-2026 01:22:23",
+  "requestId": "mpVvV-99ci87n"
+ }
+}

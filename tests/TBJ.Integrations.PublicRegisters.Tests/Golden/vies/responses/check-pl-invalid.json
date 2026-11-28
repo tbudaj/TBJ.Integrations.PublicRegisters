@@ -1,0 +1,19 @@
+{
+  "countryCode" : "PL",
+  "vatNumber" : "0000000000",
+  "requestDate" : "2026-11-28T00:20:44.138Z",
+  "valid" : false,
+  "requestIdentifier" : "",
+  "name" : "",
+  "address" : "",
+  "traderName" : "---",
+  "traderStreet" : "---",
+  "traderPostalCode" : "---",
+  "traderCity" : "---",
+  "traderCompanyType" : "---",
+  "traderNameMatch" : "NOT_PROCESSED",
+  "traderStreetMatch" : "NOT_PROCESSED",
+  "traderPostalCodeMatch" : "NOT_PROCESSED",
+  "traderCityMatch" : "NOT_PROCESSED",
+  "traderCompanyTypeMatch" : "NOT_PROCESSED"
+}

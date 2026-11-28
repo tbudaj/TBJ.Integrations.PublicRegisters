@@ -1,0 +1,4 @@
+GET https://dane.biznes.gov.pl/api/ceidg/v3/firma?nip=8963224720
+Accept: application/json
+Authorization: <redacted>
+

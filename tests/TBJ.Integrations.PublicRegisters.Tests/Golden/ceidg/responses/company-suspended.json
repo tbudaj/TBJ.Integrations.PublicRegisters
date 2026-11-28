@@ -1,0 +1,58 @@
+{
+ "firma": [
+  {
+   "id": "00000000-0000-4000-8000-000000000003",
+   "nazwa": "IMYNOWY NAZWISKOWY",
+   "adresDzialalnosci": {},
+   "adresKorespondencyjny": {
+    "ulica": "TESTOWA",
+    "budynek": "1",
+    "lokal": "1",
+    "miasto": "Testowo",
+    "wojewodztwo": "TESTOWE",
+    "powiat": "testowski",
+    "gmina": "Testowo",
+    "kraj": "PL",
+    "kod": "00-001",
+    "adresat": "IMYNOWY NAZWISKOWY",
+    "terc": "0000000",
+    "simc": "0000000",
+    "ulic": "00000"
+   },
+   "wlasciciel": {
+    "imie": "Imynowy",
+    "nazwisko": "Nazwiskowy",
+    "nip": "8963224720"
+   },
+   "obywatelstwa": [
+    {
+     "symbol": "PL",
+     "kraj": "Polska"
+    }
+   ],
+   "rokPkd": "2025",
+   "pkd": [
+    {
+     "kod": "8621Z",
+     "nazwa": "Praktyka lekarska ogólna"
+    }
+   ],
+   "pkdGlowny": {
+    "kod": "8621Z",
+    "nazwa": "Praktyka lekarska ogólna"
+   },
+   "dataRozpoczecia": "2026-11-27",
+   "dataZawieszenia": "2026-11-27",
+   "status": "ZAWIESZONY",
+   "numerStatusu": 3,
+   "link": "https://dane.biznes.gov.pl/api/ceidg/v3/firma/00000000-0000-4000-8000-000000000003"
+  }
+ ],
+ "properties": {
+  "dc:title": "firma",
+  "dc:description": "Zwraca szczegółowe dane firmy",
+  "dc:language": "pl-PL",
+  "schema:provider": "Ministerstwo Rozwoju i Technologii",
+  "schema:datePublished": "2026-11-28 01:24:16"
+ }
+}

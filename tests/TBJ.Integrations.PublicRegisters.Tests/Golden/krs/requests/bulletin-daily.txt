@@ -1,0 +1,3 @@
+GET https://api-krs.ms.gov.pl/api/Krs/Biuletyn/2026-01-15
+Accept: application/json
+

@@ -1,0 +1,84 @@
+{
+ "result": {
+  "entries": [
+   {
+    "identifier": "6423209905",
+    "subjects": [
+     {
+      "name": "RELAX-MED SPÓŁKA Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ",
+      "nip": "6423209905",
+      "statusVat": "Czynny",
+      "regon": "380079642",
+      "pesel": null,
+      "krs": "0000726204",
+      "residenceAddress": "PIASTA 21, 44-200 RYBNIK",
+      "workingAddress": null,
+      "representatives": [],
+      "authorizedClerks": [],
+      "partners": [],
+      "registrationLegalDate": "2018-05-02",
+      "registrationDenialDate": null,
+      "registrationDenialBasis": null,
+      "restorationDate": null,
+      "restorationBasis": null,
+      "removalDate": null,
+      "exemptionSmeDate": null,
+      "removalBasis": null,
+      "accountNumbers": [
+       "43174989077626104317636587",
+       "56733254756270382883804973",
+       "86137505711130917683619611",
+       "09171629280550524794840402",
+       "37414447166215280391812354",
+       "18405062912921915912051881",
+       "85366205712627065182459471",
+       "02465566839668732686382042",
+       "33778887657827429666860367",
+       "23609571687743203570732312",
+       "87086940409277681425436260"
+      ],
+      "hasVirtualAccounts": false
+     }
+    ]
+   },
+   {
+    "identifier": "5261040828",
+    "subjects": [
+     {
+      "name": "GŁÓWNY URZĄD STATYSTYCZNY",
+      "nip": "5261040828",
+      "statusVat": "Czynny",
+      "regon": "000331501",
+      "pesel": null,
+      "krs": null,
+      "residenceAddress": "ALEJA NIEPODLAGŁOŚCI 208, 00-925 WARSZAWA",
+      "workingAddress": null,
+      "representatives": [],
+      "authorizedClerks": [],
+      "partners": [],
+      "registrationLegalDate": "1996-01-29",
+      "registrationDenialDate": null,
+      "registrationDenialBasis": null,
+      "restorationDate": null,
+      "restorationBasis": null,
+      "removalDate": null,
+      "exemptionSmeDate": null,
+      "removalBasis": null,
+      "accountNumbers": [
+       "60013628661626042506562569",
+       "91604087287756182420787613",
+       "68103332207624762744427265",
+       "16079183595384108677070609",
+       "25988740958918095681381284",
+       "55889139779532784333838218",
+       "22562853888891747491003601"
+      ],
+      "hasVirtualAccounts": true
+     }
+    ]
+   }
+  ],
+  "requestDateTime": "28-11-2026 01:22:39",
+  "requestId": "wSfs2-99ci88f"
+ }
+}

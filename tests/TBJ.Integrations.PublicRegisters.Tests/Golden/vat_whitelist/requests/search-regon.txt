@@ -1,0 +1,3 @@
+GET https://wykazpodatnikowvat.mf.gov.pl/api/search/regon/380079642?date=2026-01-15
+Accept: application/json
+

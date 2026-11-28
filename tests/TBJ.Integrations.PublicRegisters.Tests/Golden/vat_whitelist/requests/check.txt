@@ -1,0 +1,3 @@
+GET https://wykazpodatnikowvat.mf.gov.pl/api/check/nip/6423209905/bank-account/30331111951060496985520385?date=2026-01-15
+Accept: application/json
+

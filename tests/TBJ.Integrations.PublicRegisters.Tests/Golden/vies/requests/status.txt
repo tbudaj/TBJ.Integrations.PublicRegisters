@@ -1,0 +1,3 @@
+GET https://ec.europa.eu/taxation_customs/vies/rest-api/check-status
+Accept: application/json
+

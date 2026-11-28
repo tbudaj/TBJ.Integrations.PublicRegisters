@@ -1,0 +1,6 @@
+POST https://wyszukiwarkaregon.stat.gov.pl/wsBIR/UslugaBIRzewnPubl.svc
+Content-Length: 535
+Content-Type: application/soap+xml; charset=utf-8
+sid: ygsb3hy92r973vszb6d2
+
+<s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope" xmlns:wsa="http://www.w3.org/2005/08/addressing"><s:Header><wsa:To s:mustUnderstand="1">https://wyszukiwarkaregon.stat.gov.pl/wsBIR/UslugaBIRzewnPubl.svc</wsa:To><wsa:Action s:mustUnderstand="1">http://CIS/BIR/PUBL/2014/07/IUslugaBIRzewnPubl/DanePobierzPelnyRaport</wsa:Action></s:Header><s:Body><DanePobierzPelnyRaport xmlns="http://CIS/BIR/PUBL/2014/07"><pRegon>276592498</pRegon><pNazwaRaportu>BIR12OsPrawna</pNazwaRaportu></DanePobierzPelnyRaport></s:Body></s:Envelope>

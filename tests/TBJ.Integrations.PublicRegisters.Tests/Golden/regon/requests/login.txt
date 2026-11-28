@@ -1,0 +1,5 @@
+POST https://wyszukiwarkaregon.stat.gov.pl/wsBIR/UslugaBIRzewnPubl.svc
+Content-Length: 467
+Content-Type: application/soap+xml; charset=utf-8
+
+<s:Envelope xmlns:s="http://www.w3.org/2003/05/soap-envelope" xmlns:wsa="http://www.w3.org/2005/08/addressing"><s:Header><wsa:To s:mustUnderstand="1">https://wyszukiwarkaregon.stat.gov.pl/wsBIR/UslugaBIRzewnPubl.svc</wsa:To><wsa:Action s:mustUnderstand="1">http://CIS/BIR/PUBL/2014/07/IUslugaBIRzewnPubl/Zaloguj</wsa:Action></s:Header><s:Body><Zaloguj xmlns="http://CIS/BIR/PUBL/2014/07"><pKluczUzytkownika>test-key</pKluczUzytkownika></Zaloguj></s:Body></s:Envelope>

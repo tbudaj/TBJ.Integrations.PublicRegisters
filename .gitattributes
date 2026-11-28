@@ -1,0 +1,2 @@
+# Golden files are compared byte-for-byte (MTOM boundaries, request envelopes) - never normalize line endings.
+tests/**/Golden/** -text

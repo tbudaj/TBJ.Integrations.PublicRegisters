@@ -1,0 +1,13 @@
+{
+ "result": {
+  "subject": {
+   "nip": "6423209905",
+   "status": "Podmiot o podanym identyfikatorze podatkowym NIP jest zarejestrowany jako podatnik VAT czynny",
+   "statusCode": "C",
+   "statusVat": "Czynny",
+   "requestedDate": "28-11-2026",
+   "responseDateTime": "28-11-2026 01:22:39",
+   "requestId": "4D3m6-99ci88f"
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "firmy": [
+  {
+   "id": "00000000-0000-4000-8000-000000000005",
+   "nazwa": "PRZYKLAD TESTOWY",
+   "adresDzialalnosci": {
+    "ulica": "TESTOWA",
+    "budynek": "1",
+    "lokal": "1",
+    "miasto": "Testowo",
+    "wojewodztwo": "TESTOWE",
+    "powiat": "testowski",
+    "gmina": "Testowo",
+    "kraj": "PL",
+    "kod": "00-001",
+    "terc": "0000000",
+    "simc": "0000000",
+    "ulic": "00000"
+   },
+   "wlasciciel": {
+    "imie": "Przyklad",
+    "nazwisko": "Testowy",
+    "nip": "6198833503",
+    "regon": "183456123"
+   },
+   "dataRozpoczecia": "2040-02-29",
+   "status": "WYKRESLONY",
+   "link": "https://dane.biznes.gov.pl/api/ceidg/v3/firma/00000000-0000-4000-8000-000000000005"
+  },
+  {
+   "id": "00000000-0000-4000-8000-000000000006",
+   "nazwa": "PRZYKLADOWA TESTOWA",
+   "adresDzialalnosci": {
+    "ulica": "TESTOWA",
+    "budynek": "1",
+    "miasto": "Testowo",
+    "wojewodztwo": "TESTOWE",
+    "powiat": "testowski",
+    "gmina": "Testowo",
+    "kraj": "PL",
+    "kod": "00-001",
+    "terc": "0000000",
+    "simc": "0000000",
+    "ulic": "00000"
+   },
+   "wlasciciel": {
+    "imie": "Przykladowa",
+    "nazwisko": "Testowa",
+    "nip": "7686945826",
+    "regon": "809351986"
+   },
+   "dataRozpoczecia": "2027-07-09",
+   "status": "WYKRESLONY",
+   "link": "https://dane.biznes.gov.pl/api/ceidg/v3/firma/00000000-0000-4000-8000-000000000006"
+  }
+ ],
+ "count": 2776210,
+ "links": {
+  "next": "https://dane.biznes.gov.pl/api/ceidg/v3/firmy?status=WYKRESLONY&limit=2&page=1",
+  "prev": "https://dane.biznes.gov.pl/api/ceidg/v3/firmy?status=WYKRESLONY&limit=2&page=0",
+  "self": "https://dane.biznes.gov.pl/api/ceidg/v3/firmy?status=WYKRESLONY&limit=2&page=0",
+  "first": "https://dane.biznes.gov.pl/api/ceidg/v3/firmy?status=WYKRESLONY&limit=2&page=0",
+  "last": "https://dane.biznes.gov.pl/api/ceidg/v3/firmy?status=WYKRESLONY&limit=2&page=1388104"
+ },
+ "properties": {
+  "dc:title": "firmy",
+  "dc:description": "Zwraca listę firm",
+  "dc:language": "pl-PL",
+  "schema:provider": "Ministerstwo Rozwoju i Technologii",
+  "schema:datePublished": "2026-11-28 01:23:24"
+ }
+}

@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/TBJ.Integrations.PublicRegisters/TBJ.Integrations.PublicRegisters.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/TBJ.Integrations.PublicRegisters.Tests/TBJ.Integrations.PublicRegisters.Tests.csproj" />
+  </Folder>
+</Solution>

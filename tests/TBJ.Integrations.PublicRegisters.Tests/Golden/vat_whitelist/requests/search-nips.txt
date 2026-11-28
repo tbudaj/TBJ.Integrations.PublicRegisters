@@ -1,0 +1,3 @@
+GET https://wykazpodatnikowvat.mf.gov.pl/api/search/nips/6423209905,5261040828?date=2026-01-15
+Accept: application/json
+

@@ -1,0 +1,4 @@
+GET https://dane.biznes.gov.pl/api/ceidg/v3/firma/00000000-0000-4000-8000-000000000001
+Accept: application/json
+Authorization: <redacted>
+
