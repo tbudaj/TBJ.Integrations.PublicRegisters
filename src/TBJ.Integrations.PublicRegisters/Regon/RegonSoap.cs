@@ -54,7 +54,7 @@ internal static class RegonSoap
     /// <summary>DaneSzukajPodmioty — entity search.</summary>
     internal static XElement SearchRequest(RegonSearchQuery query)
     {
-        var parameters = new XElement(DataContract + "ParametryWyszukiwania");
+        var parameters = new XElement(Contract + "pParametryWyszukiwania");
         if (query.Nip is { } nip)
         {
             parameters.Add(new XElement(DataContract + "Nip", nip.Value));
@@ -90,8 +90,7 @@ internal static class RegonSoap
             parameters.Add(new XElement(DataContract + "Krsy", Join(krsy.Select(k => k.Value))));
         }
 
-        return new XElement(Contract + "DaneSzukajPodmioty",
-            new XElement(Contract + "pParametryWyszukiwania", parameters));
+        return new XElement(Contract + "DaneSzukajPodmioty", parameters);
 
         static string Join(IEnumerable<string> values) => string.Join(' ', values);
     }

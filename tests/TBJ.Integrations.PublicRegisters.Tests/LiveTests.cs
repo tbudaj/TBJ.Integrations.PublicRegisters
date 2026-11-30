@@ -1,10 +1,12 @@
 using Microsoft.Extensions.Caching.Memory;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using TBJ.Integrations.PublicRegisters.Ceidg;
 using TBJ.Integrations.PublicRegisters.Internal;
 using TBJ.Integrations.PublicRegisters.Krs;
 using TBJ.Integrations.PublicRegisters.Lookup;
 using TBJ.Integrations.PublicRegisters.Regon;
+using TBJ.Integrations.PublicRegisters.Results;
 using TBJ.Integrations.PublicRegisters.Tests.Helpers;
 using TBJ.Integrations.PublicRegisters.VatWhitelist;
 using TBJ.Integrations.PublicRegisters.Vies;
@@ -38,6 +40,23 @@ public sealed class LiveCeidgFactAttribute : FactAttribute
         else if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("TBJ_CEIDG_TOKEN")))
         {
             Skip = "TBJ_CEIDG_TOKEN is not set.";
+        }
+    }
+}
+
+/// <summary>Live fact additionally requiring <c>TBJ_REGON_PROD_KEY</c>.</summary>
+public sealed class LiveRegonProdFactAttribute : FactAttribute
+{
+    /// <summary>Creates the attribute, skipping unless both env vars are set.</summary>
+    public LiveRegonProdFactAttribute()
+    {
+        if (Environment.GetEnvironmentVariable("TBJ_LIVE_TESTS") != "1")
+        {
+            Skip = "Set TBJ_LIVE_TESTS=1 to run live API tests.";
+        }
+        else if (string.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("TBJ_REGON_PROD_KEY")))
+        {
+            Skip = "TBJ_REGON_PROD_KEY is not set.";
         }
     }
 }
@@ -94,14 +113,53 @@ public sealed class LiveTests
     [LiveFact]
     public async Task Regon_TestEnv_PublicKey_SearchWorks()
     {
-        var client = new RegonClient(new HttpClient(),
-            new StaticOptionsMonitor<RegonOptions>(new RegonOptions
-            {
-                BaseUrl = RegonOptions.TestBaseUrl,
-                ApiKey = RegonEndpoints.TestApiKey,
-            }), NewCache(), new NullLoggerFactory());
-        var result = await client.SearchAsync(new RegonSearchQuery { Nip = Identifiers.Nip.Parse("5261040828") });
-        Assert.True(result.IsFound || result.IsNotFound, $"REGON search failed: {result}");
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["PublicRegisters:Regon:BaseUrl"] = RegonOptions.TestBaseUrl,
+            ["PublicRegisters:Regon:ApiKey"] = RegonEndpoints.TestApiKey,
+        }).Build();
+        var services = new ServiceCollection();
+        services.AddPublicRegisters(configuration);
+        using var provider = services.BuildServiceProvider();
+        var lookup = provider.GetRequiredService<IPublicRegistersLookup>();
+        var regon = provider.GetRequiredService<IRegonClient>();
+        var serviceStatus = await regon.GetValueAsync(RegonParameter.StatusUslugi);
+        Assert.True(serviceStatus.IsFound, $"REGON GetValue failed: {serviceStatus}");
+
+        var result = await lookup.FindAsync(
+            RegistrySource.Regon, EntityIdentifier.FromNip(Identifiers.Nip.Parse("5261040828")));
+
+        var found = Assert.IsType<RegistryResult<EntityRecord>.Found>(result);
+        Assert.Equal(EntityActivityStatus.Active, found.Value.ActivityStatus);
+        Assert.NotNull(found.Value.RegisteredAddress);
+        Assert.False(string.IsNullOrWhiteSpace(found.Value.RegisteredAddress!.PostalCode));
+    }
+
+    [LiveRegonProdFact]
+    public async Task Regon_Production_RelaxMed_MapsCompanyData()
+    {
+        var configuration = new ConfigurationBuilder().AddInMemoryCollection(new Dictionary<string, string?>
+        {
+            ["PublicRegisters:Regon:ApiKey"] = Environment.GetEnvironmentVariable("TBJ_REGON_PROD_KEY"),
+        }).Build();
+        var services = new ServiceCollection();
+        services.AddPublicRegisters(configuration);
+        using var provider = services.BuildServiceProvider();
+        var lookup = provider.GetRequiredService<IPublicRegistersLookup>();
+
+        var result = await lookup.FindAsync(
+            RegistrySource.Regon, EntityIdentifier.FromNip(Identifiers.Nip.Parse("6423209905")));
+
+        var found = Assert.IsType<RegistryResult<EntityRecord>.Found>(result);
+        Assert.StartsWith("RELAX-MED", found.Value.Name, StringComparison.OrdinalIgnoreCase);
+        Assert.Equal("0000726204", found.Value.Krs?.ToString());
+        Assert.Equal(EntityActivityStatus.Active, found.Value.ActivityStatus);
+        Assert.NotNull(found.Value.RegisteredAddress);
+        var address = found.Value.RegisteredAddress!;
+        Assert.Equal("ul. Piasta", address.Street);
+        Assert.Equal("21", address.BuildingNumber);
+        Assert.Equal("44-200", address.PostalCode);
+        Assert.Equal("Rybnik", address.City);
     }
 
     [LiveCeidgFact]

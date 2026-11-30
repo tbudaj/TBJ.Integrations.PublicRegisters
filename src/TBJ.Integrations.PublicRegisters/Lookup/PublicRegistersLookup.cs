@@ -501,11 +501,11 @@ internal sealed class PublicRegistersLookup : IPublicRegistersLookup
     }
 
     /// <summary>Best-effort parse of a one-line MF/VIES address: extracts the NN-NNN postal code.</summary>
-    private static PostalAddress ParseOneLineAddress(string? raw)
+    private static PostalAddress? ParseOneLineAddress(string? raw)
     {
         if (string.IsNullOrWhiteSpace(raw))
         {
-            return new PostalAddress { Raw = raw };
+            return null;
         }
 
         var trimmed = raw.Trim();

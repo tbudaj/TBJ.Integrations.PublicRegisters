@@ -119,6 +119,20 @@ public sealed class RequestGoldenTests
     }
 
     [Fact]
+    public async Task Regon_GetValueKomunikatKod_Envelope()
+    {
+        var handler = new FakeHttpHandler();
+        handler.Enqueue(HttpStatusCode.OK, GoldenFiles.Read("regon", "responses", "login-response.xml"), SoapXml);
+        handler.Enqueue(HttpStatusCode.OK, GoldenFiles.Read("regon", "responses", "value-response.xml"), SoapXml);
+        handler.Enqueue(HttpStatusCode.OK, GoldenFiles.Read("regon", "responses", "logout-response.xml"), SoapXml);
+        var client = TestDoubles.NewRegonClient(handler);
+
+        await client.GetValueAsync(RegonParameter.KomunikatKod);
+
+        RequestGolden.AssertRequest(handler.Requests[1], "regon", "get-value-komunikat-kod.txt");
+    }
+
+    [Fact]
     public async Task Regon_Logout_Envelope()
     {
         var handler = new FakeHttpHandler();

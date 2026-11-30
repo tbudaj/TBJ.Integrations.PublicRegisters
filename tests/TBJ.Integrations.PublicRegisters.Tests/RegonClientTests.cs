@@ -28,6 +28,9 @@ public sealed class RegonClientTests
         handler.Enqueue(HttpStatusCode.OK, GoldenFiles.Read("regon", "responses", "logout-response.xml"), SoapXml);
     }
 
+    private static string ValueResponse(string value)
+        => $"<s:Envelope xmlns:s=\"http://www.w3.org/2003/05/soap-envelope\"><s:Body><GetValueResponse xmlns=\"http://CIS/BIR/2014/07\"><GetValueResult>{value}</GetValueResult></GetValueResponse></s:Body></s:Envelope>";
+
     [Fact]
     public async Task SearchAsync_FindsLegalEntity_AndSendsSessionHeaders()
     {
@@ -63,6 +66,47 @@ public sealed class RegonClientTests
 
         var result = await client.SearchAsync(new RegonSearchQuery { Nip = Nip.Parse("5261040828") });
         Assert.IsType<RegistryResult<IReadOnlyList<RegonSearchEntry>>.NotFound>(result);
+    }
+
+    [Fact]
+    public async Task SearchAsync_EmptyResult_ServiceCode4_MapsToNotFound()
+    {
+        var handler = new FakeHttpHandler();
+        handler.Enqueue(HttpStatusCode.OK, GoldenFiles.Read("regon", "responses", "login-response.xml"), SoapXml);
+        handler.Enqueue(HttpStatusCode.OK, GoldenFiles.Read("regon", "responses", "search-empty.xml"), SoapXml);
+        handler.Enqueue(HttpStatusCode.OK, ValueResponse("4"), SoapXml);
+        handler.Enqueue(HttpStatusCode.OK, GoldenFiles.Read("regon", "responses", "logout-response.xml"), SoapXml);
+        var client = TestDoubles.NewRegonClient(handler);
+
+        var result = await client.SearchAsync(new RegonSearchQuery { Nip = Nip.Parse("5261040828") });
+
+        Assert.IsType<RegistryResult<IReadOnlyList<RegonSearchEntry>>.NotFound>(result);
+        Assert.Equal(4, handler.Requests.Count);
+        Assert.Contains("KomunikatKod", handler.Requests[2].Body);
+    }
+
+    [Theory]
+    [InlineData("13", "Nie przekazano parametrów wyszukiwania.")]
+    [InlineData("7", "Sesja wygasła lub nie istnieje.")]
+    public async Task SearchAsync_EmptyResult_ServiceError_UsesKomunikatKodAndTresc(string code, string message)
+    {
+        var handler = new FakeHttpHandler();
+        handler.Enqueue(HttpStatusCode.OK, GoldenFiles.Read("regon", "responses", "login-response.xml"), SoapXml);
+        handler.Enqueue(HttpStatusCode.OK, GoldenFiles.Read("regon", "responses", "search-empty.xml"), SoapXml);
+        handler.Enqueue(HttpStatusCode.OK, ValueResponse(code), SoapXml);
+        handler.Enqueue(HttpStatusCode.OK, ValueResponse(message), SoapXml);
+        handler.Enqueue(HttpStatusCode.OK, GoldenFiles.Read("regon", "responses", "logout-response.xml"), SoapXml);
+        var client = TestDoubles.NewRegonClient(handler);
+
+        var result = await client.SearchAsync(new RegonSearchQuery { Nip = Nip.Parse("5261040828") });
+
+        var failed = Assert.IsType<RegistryResult<IReadOnlyList<RegonSearchEntry>>.Failed>(result);
+        Assert.Equal(RegistryErrorKind.ServiceError, failed.Error.Kind);
+        Assert.Equal($"bir_{code}", failed.Error.Code);
+        Assert.Equal(message, failed.Error.Detail);
+        Assert.Equal(5, handler.Requests.Count);
+        Assert.Contains("KomunikatKod", handler.Requests[2].Body);
+        Assert.Contains("KomunikatTresc", handler.Requests[3].Body);
     }
 
     [Fact]

@@ -37,6 +37,8 @@ dotnet pack src/TBJ.Integrations.PublicRegisters -c Release -o ./artifacts
   `TBJ_CEIDG_TOKEN` is set).
 - `TBJ_CEIDG_TOKEN` — CEIDG API token for the live test; load it into the
   environment without printing or writing it anywhere.
+- `TBJ_REGON_PROD_KEY` — production REGON key for the gated production live
+  test; load it into the environment without printing or writing it anywhere.
 - `TZ` — CI pins `Europe/Warsaw` (VAT-whitelist budget resets at Warsaw
   midnight). Tests must also pass on a UTC machine.
 

@@ -4,6 +4,19 @@ All notable changes to `TBJ.Integrations.PublicRegisters` are documented in
 this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## 1.0.2
+
+### Fixed
+
+- REGON search requests now use the BIR wire shape without the extra
+  `ParametryWyszukiwania` wrapper; searches that previously returned no rows
+  with service message code 13 now reach the register correctly.
+- Empty REGON search results are diagnosed in the same session through
+  `KomunikatKod`/`KomunikatTresc`: code 4 is `NotFound`, other service codes
+  become `Failed(ServiceError, bir_{code})`.
+- VAT whitelist one-line addresses are null when the corresponding MF field is
+  null or whitespace instead of empty `PostalAddress` objects.
+
 ## 1.0.1
 
 ### Fixed

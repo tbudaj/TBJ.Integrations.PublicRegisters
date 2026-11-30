@@ -85,6 +85,20 @@ public sealed class PublicRegistersLookupTests
     }
 
     [Fact]
+    public async Task FindAsync_VatWhitelistNullAddresses_StayNull()
+    {
+        var wl = new FakeHttpHandler();
+        wl.Enqueue(HttpStatusCode.OK, """{"result":{"subject":{"name":"X","nip":"6423209905","statusVat":"Czynny","residenceAddress":null,"workingAddress":null}}}""");
+        var lookup = NewLookup(wl: wl);
+
+        var result = await lookup.FindAsync(RegistrySource.VatWhitelist, EntityIdentifier.FromNip(Nip));
+
+        Assert.True(result.TryGetValue(out var record));
+        Assert.Null(record!.RegisteredAddress);
+        Assert.Null(record.BusinessAddress);
+    }
+
+    [Fact]
     public async Task FindAsync_RegonNonKrsRegisterNumber_DoesNotMapToKrs()
     {
         var report = GoldenFiles.Read("regon", "responses", "report-legal-association.xml")

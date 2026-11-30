@@ -74,10 +74,12 @@ internal sealed class RegonClient : IRegonClient
             {
                 var searchResponse = await SendSoapAsync(
                     RegonSoap.SearchRequest(query), "DaneSzukajPodmioty", sessionId, options, ct).ConfigureAwait(false);
-                var rows = ParseSearchRows(searchResponse);
+                var rows = ParseSearchRows(searchResponse, out var serviceReportedNotFound);
                 if (rows is null)
                 {
-                    return RegistryResult<IReadOnlyList<RegonSearchEntry>>.NotFound.Instance;
+                    return serviceReportedNotFound
+                        ? RegistryResult<IReadOnlyList<RegonSearchEntry>>.NotFound.Instance
+                        : await DiagnoseEmptySearchAsync<IReadOnlyList<RegonSearchEntry>>(sessionId, options, ct).ConfigureAwait(false);
                 }
 
                 var entries = rows.Select(MapSearchEntry).ToList();
@@ -150,11 +152,7 @@ internal sealed class RegonClient : IRegonClient
         return await WithSessionAsync<string>(
             options, OpValue, async sessionId =>
             {
-                var response = await SendSoapAsync(
-                    RegonSoap.ValueRequest(parameter), "GetValue", sessionId, options, ct,
-                    RegonSoap.GetValueAction, RegonSoap.ContractValue).ConfigureAwait(false);
-                var resultElement = response.Descendants().FirstOrDefault(e => e.Name.LocalName == "GetValueResult");
-                var value = resultElement?.Value.Trim();
+                var value = await ReadValueInSessionAsync(parameter, sessionId, options, ct).ConfigureAwait(false);
                 return string.IsNullOrEmpty(value)
                     ? RegistryResult<string>.NotFound.Instance
                     : new RegistryResult<string>.Found(value);
@@ -189,10 +187,12 @@ internal sealed class RegonClient : IRegonClient
             {
                 var searchResponse = await SendSoapAsync(
                     RegonSoap.SearchRequest(query), "DaneSzukajPodmioty", sessionId, options, ct).ConfigureAwait(false);
-                var rows = ParseSearchRows(searchResponse);
+                var rows = ParseSearchRows(searchResponse, out var serviceReportedNotFound);
                 if (rows is null)
                 {
-                    return RegistryResult<RegonEntity>.NotFound.Instance;
+                    return serviceReportedNotFound
+                        ? RegistryResult<RegonEntity>.NotFound.Instance
+                        : await DiagnoseEmptySearchAsync<RegonEntity>(sessionId, options, ct).ConfigureAwait(false);
                 }
 
                 // Prefer a non-terminated P/F row; skip LP/LF local units.
@@ -228,6 +228,58 @@ internal sealed class RegonClient : IRegonClient
                     ActivityStatus = DeriveActivityStatus(report.Fields, chosen.Row),
                 });
             }, ct).ConfigureAwait(false);
+    }
+
+    private async Task<string?> ReadValueInSessionAsync(
+        RegonParameter parameter, string sessionId, RegonOptions options, CancellationToken ct)
+    {
+        var response = await SendSoapAsync(
+            RegonSoap.ValueRequest(parameter), "GetValue", sessionId, options, ct,
+            RegonSoap.GetValueAction, RegonSoap.ContractValue).ConfigureAwait(false);
+        var resultElement = response.Descendants().FirstOrDefault(e => e.Name.LocalName == "GetValueResult");
+        return resultElement?.Value.Trim();
+    }
+
+    private async Task<RegistryResult<T>> DiagnoseEmptySearchAsync<T>(
+        string sessionId, RegonOptions options, CancellationToken ct)
+    {
+        string? code;
+        try
+        {
+            code = await ReadValueInSessionAsync(RegonParameter.KomunikatKod, sessionId, options, ct).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception exception)
+        {
+            return RegistryErrors.Fail<T>(RegistryErrorKind.ServiceError, "bir_unknown", exception.GetType().Name);
+        }
+
+        var normalizedCode = code?.Trim();
+        if (normalizedCode == "4")
+        {
+            return RegistryResult<T>.NotFound.Instance;
+        }
+
+        string? detail = null;
+        try
+        {
+            detail = await ReadValueInSessionAsync(RegonParameter.KomunikatTresc, sessionId, options, ct).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException) when (ct.IsCancellationRequested)
+        {
+            throw;
+        }
+        catch (Exception exception)
+        {
+            detail = exception.GetType().Name;
+        }
+
+        return string.IsNullOrEmpty(normalizedCode)
+            ? RegistryErrors.Fail<T>(RegistryErrorKind.ServiceError, "bir_unknown", detail)
+            : RegistryErrors.Fail<T>(RegistryErrorKind.ServiceError, $"bir_{normalizedCode}", detail);
     }
 
     // ---- session orchestration ----
@@ -336,12 +388,14 @@ internal sealed class RegonClient : IRegonClient
     }
 
     /// <summary>
-    /// Parses <c>DaneSzukajPodmiotyResult</c> rows. Returns null when the register
-    /// has no match (empty result payload, no rows, or service error code 4) and
-    /// throws <see cref="RegonCallException"/> for other service error codes.
+    /// Parses <c>DaneSzukajPodmiotyResult</c> rows. Returns null for an empty result
+    /// or service error code 4; <paramref name="serviceReportedNotFound"/> tells the
+    /// caller whether code 4 was already present in the payload. Other service error
+    /// codes throw <see cref="RegonCallException"/>.
     /// </summary>
-    private static List<XElement>? ParseSearchRows(XElement searchResponse)
+    private static List<XElement>? ParseSearchRows(XElement searchResponse, out bool serviceReportedNotFound)
     {
+        serviceReportedNotFound = false;
         var searchResult = RegonSoap.ExtractResultRoot(
             searchResponse.Element(RegonSoap.Contract + "DaneSzukajPodmiotyResult"));
         if (searchResult is null)
@@ -355,6 +409,7 @@ internal sealed class RegonClient : IRegonClient
             .FirstOrDefault(code => code is not null);
         if (errorCode is "4")
         {
+            serviceReportedNotFound = true;
             return null;
         }
 
