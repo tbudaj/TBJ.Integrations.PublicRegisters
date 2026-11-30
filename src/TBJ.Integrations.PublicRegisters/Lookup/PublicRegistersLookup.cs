@@ -243,9 +243,10 @@ internal sealed class PublicRegistersLookup : IPublicRegistersLookup
                 ?? FirstField(fields, "fiz_nazwa", "praw_nazwa", "nazwa")
                 ?? "(unnamed)",
             Nip = ParseNip(entry.Nip) ?? ParseNip(FirstField(fields, "fiz_nip", "praw_nip")),
-            Regon = ParseRegon(entry.Regon) ?? ParseRegon(FirstField(fields, "fiz_regon9", "praw_regon")),
+            Regon = ParseRegon(entry.Regon) ?? ParseRegon(FirstField(fields, "fiz_regon9", "praw_regon9", "praw_regon")),
             Krs = ParseKrs(FirstField(fields, "praw_numerWRejestrzeEwidencji"), fields),
-            LegalForm = FirstField(fields, "praw_organizacyjnaFormaPrawna", "praw_rodzajRejestruEwidencji_Nazwa"),
+            LegalForm = FirstField(fields, "praw_szczegolnaFormaPrawna_Nazwa", "praw_podstawowaFormaPrawna_Nazwa",
+                "praw_organizacyjnaFormaPrawna", "praw_rodzajRejestruEwidencji_Nazwa"),
             ActivityStatus = entity.ActivityStatus switch
             {
                 RegonActivityStatus.Active => EntityActivityStatus.Active,
@@ -257,7 +258,7 @@ internal sealed class PublicRegistersLookup : IPublicRegistersLookup
             BusinessAddress = RegonAddress(fields, "adDzialalnosci"),
             StartDate = ParseDate(FirstField(fields, "fiz_dataRozpoczeciaDzialalnosci", "praw_dataRozpoczeciaDzialalnosci")),
             EndDate = ParseDate(FirstField(fields, "fiz_dataZakonczeniaDzialalnosci", "praw_dataZakonczeniaDzialalnosci",
-                "fiz_dataSkresleniaZRegon", "praw_dataSkresleniaZRegon")),
+                "fiz_dataSkresleniaDzialalnosciZRegon", "fiz_dataSkresleniaZRegon", "praw_dataSkresleniaZRegon")),
             FetchedAt = _time.GetUtcNow(),
             SourceData = entity,
         };
@@ -405,12 +406,16 @@ internal sealed class PublicRegistersLookup : IPublicRegistersLookup
         }
 
         var digits = new string(value.Where(char.IsAsciiDigit).ToArray());
-        // KRS register numbers are always 10 digits; accept only unambiguous cases.
-        var symbol = fields is not null
-            ? FirstField(fields, "praw_rodzajRejestruEwidencji_Symbol")
-            : null;
-        var isKrsRegister = symbol is "138" or "139";
-        if (!isKrsRegister && digits.Length != 10)
+        // REGON uses one field for numbers of different registers; only symbols 138/139 identify KRS.
+        if (fields is not null)
+        {
+            var symbol = FirstField(fields, "praw_rodzajRejestruEwidencji_Symbol");
+            if (symbol is not ("138" or "139") || digits.Length != 10)
+            {
+                return null;
+            }
+        }
+        else if (digits.Length != 10)
         {
             return null;
         }
@@ -449,12 +454,18 @@ internal sealed class PublicRegistersLookup : IPublicRegistersLookup
             return null;
         }
 
-        var street = FirstField(fields, $"{prefix}Ulica");
-        var number = FirstField(fields, $"{prefix}NrNieruchomosci");
-        var unit = FirstField(fields, $"{prefix}NrLokalu");
-        var town = FirstField(fields, $"{prefix}Miejscowosc");
-        var postal = FirstField(fields, $"{prefix}KodPocztowy");
-        var country = FirstField(fields, $"{prefix}Kraj");
+        var street = FirstField(fields,
+            $"praw_{prefix}Ulica_Nazwa", $"fiz_{prefix}Ulica_Nazwa", $"{prefix}Ulica");
+        var number = FirstField(fields,
+            $"praw_{prefix}NumerNieruchomosci", $"fiz_{prefix}NumerNieruchomosci", $"{prefix}NrNieruchomosci");
+        var unit = FirstField(fields,
+            $"praw_{prefix}NumerLokalu", $"fiz_{prefix}NumerLokalu", $"{prefix}NrLokalu");
+        var town = FirstField(fields,
+            $"praw_{prefix}Miejscowosc_Nazwa", $"fiz_{prefix}Miejscowosc_Nazwa", $"{prefix}Miejscowosc");
+        var postal = FirstField(fields,
+            $"praw_{prefix}KodPocztowy", $"fiz_{prefix}KodPocztowy", $"{prefix}KodPocztowy");
+        var country = FirstField(fields,
+            $"praw_{prefix}Kraj_Nazwa", $"fiz_{prefix}Kraj_Nazwa", $"{prefix}Kraj");
         if (street is null && town is null && postal is null)
         {
             return null;

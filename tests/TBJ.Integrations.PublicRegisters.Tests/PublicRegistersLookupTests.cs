@@ -62,6 +62,72 @@ public sealed class PublicRegistersLookupTests
     }
 
     [Fact]
+    public async Task FindAsync_RegonLegalPersonReport_MapsPrefixedRegisteredAddress()
+    {
+        var regon = new FakeHttpHandler();
+        EnqueueRegonSession(regon, "search-legal-europejska.xml", "report-legal-krs.xml");
+        var lookup = NewLookup(regon: regon);
+
+        var result = await lookup.FindAsync(RegistrySource.Regon, EntityIdentifier.FromNip(Nip.Parse("9542300619")));
+
+        Assert.True(result.TryGetValue(out var record));
+        var address = record!.RegisteredAddress;
+        Assert.NotNull(address);
+        Assert.Equal("ul. Test-Krucza", address!.Street);
+        Assert.Equal("50", address.BuildingNumber);
+        Assert.Null(address.UnitNumber);
+        Assert.Equal("02-672", address.PostalCode);
+        Assert.Equal("Warszawa", address.City);
+        Assert.Equal("POLSKA", address.Country);
+        Assert.Null(record.BusinessAddress);
+        Assert.Equal("SPÓŁKI Z OGRANICZONĄ ODPOWIEDZIALNOŚCIĄ", record.LegalForm);
+        Assert.Equal("0000135115", record.Krs?.ToString());
+    }
+
+    [Fact]
+    public async Task FindAsync_RegonNonKrsRegisterNumber_DoesNotMapToKrs()
+    {
+        var report = GoldenFiles.Read("regon", "responses", "report-legal-association.xml")
+            .Replace(
+                "&lt;praw_numerWRejestrzeEwidencji&gt;331&lt;/praw_numerWRejestrzeEwidencji&gt;",
+                "&lt;praw_numerWRejestrzeEwidencji&gt;0000123456&lt;/praw_numerWRejestrzeEwidencji&gt;",
+                StringComparison.Ordinal);
+        Assert.Contains("0000123456", report, StringComparison.Ordinal);
+        var regon = new FakeHttpHandler();
+        regon.Enqueue(HttpStatusCode.OK, GoldenFiles.Read("regon", "responses", "login-response.xml"), "application/soap+xml");
+        regon.Enqueue(HttpStatusCode.OK, GoldenFiles.Read("regon", "responses", "search-legal-association.xml"), "application/soap+xml");
+        regon.Enqueue(HttpStatusCode.OK, report, "application/soap+xml");
+        regon.Enqueue(HttpStatusCode.OK, GoldenFiles.Read("regon", "responses", "logout-response.xml"), "application/soap+xml");
+        var lookup = NewLookup(regon: regon);
+
+        var result = await lookup.FindAsync(RegistrySource.Regon, EntityIdentifier.FromNip(Nip.Parse("5260001246")));
+
+        Assert.True(result.TryGetValue(out var record));
+        Assert.Null(record!.Krs);
+    }
+
+    [Fact]
+    public async Task FindAsync_RegonNaturalPersonReport_MapsPrefixedRegisteredAddress()
+    {
+        var regon = new FakeHttpHandler();
+        EnqueueRegonSession(regon, "search-person-fhu.xml", "report-person-ceidg.xml");
+        var lookup = NewLookup(regon: regon);
+
+        var result = await lookup.FindAsync(RegistrySource.Regon, EntityIdentifier.FromNip(Nip.Parse("5831117693")));
+
+        Assert.True(result.TryGetValue(out var record));
+        var address = record!.RegisteredAddress;
+        Assert.NotNull(address);
+        Assert.Equal("ul. Test-Krucza", address!.Street);
+        Assert.Equal("1", address.BuildingNumber);
+        Assert.Null(address.UnitNumber);
+        Assert.Equal("00-001", address.PostalCode);
+        Assert.Equal("Testowo", address.City);
+        Assert.Null(address.Country);
+        Assert.Null(record.BusinessAddress);
+    }
+
+    [Fact]
     public async Task FindAsync_KrsIdentifier_OnlyKrsApplies()
     {
         var krs = new FakeHttpHandler();

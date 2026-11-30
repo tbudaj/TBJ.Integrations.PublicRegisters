@@ -4,6 +4,17 @@ All notable changes to `TBJ.Integrations.PublicRegisters` are documented in
 this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## 1.0.1
+
+### Fixed
+
+- REGON lookup facade addresses are mapped from the prefixed BIR12 full-report
+  fields (`praw_adSiedz...`/`fiz_adSiedz...`), including normalized postal
+  codes; legal-form, REGON and natural-person removal-date fallback keys now
+  match the BIR12 field names.
+- REGON KRS mapping is strict: register numbers are exposed as KRS only for
+  BIR12 register symbols 138/139 with a 10-digit number.
+
 ## 1.0.0
 
 Initial release.
